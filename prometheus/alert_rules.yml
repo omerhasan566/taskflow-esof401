@@ -1,0 +1,20 @@
+groups:
+  - name: taskflow_alerts
+    rules:
+      - alert: TaskFlowServiceDown
+        expr: up{job="taskflow-api"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "TaskFlow API is unreachable"
+          description: "Prometheus has been unable to scrape taskflow-api for more than 15 seconds."
+
+      - alert: TaskFlowHighErrorRate
+        expr: sum(rate(http_requests_total{status_code=~"5.."}[1m])) > 0.05
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated HTTP 5xx error rate on TaskFlow API"
+          description: "TaskFlow API is returning HTTP 5xx server errors above threshold."

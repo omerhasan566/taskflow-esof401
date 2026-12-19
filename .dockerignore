@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.venv
+__pycache__
+.pytest_cache
+docs
+grafana
+prometheus
+loki
+promtail
+scripts
+tests
+*.md
+*.docx
